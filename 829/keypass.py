@@ -1,11 +1,13 @@
-# Simple Python Password Manager
+from database import engine, SessionLocal
+from model import Base, Password
 
-passwords = {
-    "gmail": "GmailPassword123",
-    "discord": "DiscordPassword456",
-    "roblox": "RobloxPassword789",
-    "instagram": "InstagramPassword321"
-}
+
+# Create the database tables
+Base.metadata.create_all(engine)
+
+# Create a database session
+session = SessionLocal()
+
 
 while True:
     print("\n=== Password Manager ===")
@@ -17,37 +19,73 @@ while True:
 
     choice = input("Choose an option: ")
 
+    # Show accounts
     if choice == "1":
-        print("\nSaved accounts:")
-        for account in passwords:
-            print("-", account)
+        passwords = session.query(Password).all()
 
+        print("\nSaved accounts:")
+
+        if passwords:
+            for item in passwords:
+                print("-", item.account)
+        else:
+            print("No accounts saved.")
+
+    # Get password
     elif choice == "2":
         account = input("Enter account name: ")
 
-        if account in passwords:
-            print("Password:", passwords[account])
+        item = session.query(Password).filter_by(
+            account=account
+        ).first()
+
+        if item:
+            print("Password:", item.password)
         else:
             print("Account not found.")
 
+    # Add password
     elif choice == "3":
         account = input("Account name: ")
         password = input("Password: ")
 
-        passwords[account] = password
-        print("Password saved!")
+        existing = session.query(Password).filter_by(
+            account=account
+        ).first()
 
+        if existing:
+            print("That account already exists.")
+        else:
+            new_password = Password(
+                account=account,
+                password=password
+            )
+
+            session.add(new_password)
+            session.commit()
+
+            print("Password saved!")
+
+    # Delete password
     elif choice == "4":
         account = input("Account to delete: ")
 
-        if account in passwords:
-            del passwords[account]
+        item = session.query(Password).filter_by(
+            account=account
+        ).first()
+
+        if item:
+            session.delete(item)
+            session.commit()
+
             print("Password deleted!")
         else:
             print("Account not found.")
 
+    # Exit
     elif choice == "5":
         print("Goodbye!")
+        session.close()
         break
 
     else:
