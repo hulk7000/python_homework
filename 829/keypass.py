@@ -19,7 +19,6 @@ while True:
 
     choice = input("Choose an option: ")
 
-    # Show accounts
     if choice == "1":
         passwords = session.query(Password).all()
 
@@ -31,7 +30,6 @@ while True:
         else:
             print("No accounts saved.")
 
-    # Get password
     elif choice == "2":
         account = input("Enter account name: ")
 
@@ -44,7 +42,6 @@ while True:
         else:
             print("Account not found.")
 
-    # Add password
     elif choice == "3":
         account = input("Account name: ")
         password = input("Password: ")
@@ -66,7 +63,6 @@ while True:
 
             print("Password saved!")
 
-    # Delete password
     elif choice == "4":
         account = input("Account to delete: ")
 
@@ -82,7 +78,6 @@ while True:
         else:
             print("Account not found.")
 
-    # Exit
     elif choice == "5":
         print("Goodbye!")
         session.close()
