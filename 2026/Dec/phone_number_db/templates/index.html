@@ -8,12 +8,21 @@
 
     <h1>Contact Management System</h1>
 
-    <a href="/add">Add Contact</a> |
-    <a href="/search">Search Contact</a>
+    <a href="{{ url_for('add') }}">Add Contact</a> |
+    <a href="{{ url_for('search') }}">Search Contact</a> |
+    <a href="{{ url_for('manage_users') }}">Manage Accounts</a>
+
+    <form action="{{ url_for('logout') }}" method="POST">
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
 
     <h2>All Contacts</h2>
 
     <table border="1" cellpadding="10">
+
         <tr>
             <th>ID</th>
             <th>Name</th>
@@ -23,6 +32,7 @@
         </tr>
 
         {% for contact in contacts %}
+
         <tr>
             <td>{{ contact.id }}</td>
             <td>{{ contact.name }}</td>
@@ -30,18 +40,32 @@
             <td>{{ contact.phone_number }}</td>
 
             <td>
+
                 <a href="{{ url_for('edit', contact_id=contact.id) }}">
                     Edit
                 </a>
 
-                <form action="{{ url_for('delete', contact_id=contact.id) }}"
-                      method="POST"
-                      style="display:inline;">
+                <form
+                    action="{{ url_for('delete', contact_id=contact.id) }}"
+                    method="POST"
+                    style="display:inline;"
+                >
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
                     <button type="submit">Delete</button>
+
                 </form>
+
             </td>
         </tr>
+
         {% endfor %}
+
     </table>
 
 </body>

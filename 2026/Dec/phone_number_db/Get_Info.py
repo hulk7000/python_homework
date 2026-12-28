@@ -1,10 +1,12 @@
-from Database import get_connection
+
+from Database import get_user_connection
 from Model import Contact
 
 
 # 1. Add a new contact
-def add_contact(name, address, phone_number):
-    connection = get_connection()
+def add_contact(user_id, name, address, phone_number):
+
+    connection = get_user_connection(user_id)
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -19,8 +21,9 @@ def add_contact(name, address, phone_number):
 
 
 # 2. Get all contacts
-def get_all_contacts():
-    connection = get_connection()
+def get_all_contacts(user_id):
+
+    connection = get_user_connection(user_id)
     cursor = connection.cursor()
 
     cursor.execute("SELECT * FROM contacts")
@@ -42,9 +45,11 @@ def get_all_contacts():
 
     return contacts
 
+
 # 3. Search for a contact by name
-def search_contact(name):
-    connection = get_connection()
+def search_contact(user_id, name):
+
+    connection = get_user_connection(user_id)
     cursor = connection.cursor()
 
     cursor.execute(
@@ -61,16 +66,19 @@ def search_contact(name):
         contact = Contact(
             row[1],
             row[2],
-            row[3]
+            row[3],
+            contact_id=row[0]
         )
+
         contacts.append(contact)
 
     return contacts
 
 
 # 4. Update contact information
-def update_contact(contact_id, name, address, phone_number):
-    connection = get_connection()
+def update_contact(user_id, contact_id, name, address, phone_number):
+
+    connection = get_user_connection(user_id)
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -81,17 +89,13 @@ def update_contact(contact_id, name, address, phone_number):
 
     connection.commit()
 
-    if cursor.rowcount > 0:
-        print("Contact updated successfully!")
-    else:
-        print("Contact not found.")
-
     connection.close()
 
 
 # 5. Delete a contact
-def delete_contact(contact_id):
-    connection = get_connection()
+def delete_contact(user_id, contact_id):
+
+    connection = get_user_connection(user_id)
     cursor = connection.cursor()
 
     cursor.execute(
@@ -100,18 +104,13 @@ def delete_contact(contact_id):
     )
 
     connection.commit()
-
-    if cursor.rowcount > 0:
-        print("Contact deleted successfully!")
-    else:
-        print("Contact not found.")
-
     connection.close()
 
 
 # 6. Get one contact by ID
-def get_contact_by_id(contact_id):
-    connection = get_connection()
+def get_contact_by_id(user_id, contact_id):
+
+    connection = get_user_connection(user_id)
     cursor = connection.cursor()
 
     cursor.execute(
@@ -123,6 +122,11 @@ def get_contact_by_id(contact_id):
     connection.close()
 
     if row:
-        return Contact(row[1], row[2], row[3])
+        return Contact(
+            row[1],
+            row[2],
+            row[3],
+            contact_id=row[0]
+        )
 
     return None

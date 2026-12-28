@@ -6,29 +6,54 @@
 </head>
 <body>
 
-    <h1>Search Contacts</h1>
+    <h1>Search Contact</h1>
 
     <form method="POST">
-        <input type="text" name="name"
-               placeholder="Enter contact name" required>
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Enter contact name:</label>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Search by name"
+            required
+        >
+
         <button type="submit">Search</button>
+
     </form>
 
     <h2>Search Results</h2>
 
-    {% for contact in contacts %}
-        <p>
-            ID: {{ contact.id }}<br>
-            Name: {{ contact.name }}<br>
-            Address: {{ contact.address }}<br>
-            Phone: {{ contact.phone_number }}
-        </p>
-        <hr>
-    {% else %}
-        <p>No contacts found.</p>
-    {% endfor %}
+    <table border="1" cellpadding="10">
 
-    <a href="/">Back to Home</a>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Phone</th>
+        </tr>
+
+        {% for contact in contacts %}
+
+        <tr>
+            <td>{{ contact.id }}</td>
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.address }}</td>
+            <td>{{ contact.phone_number }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    <br>
+
+    <a href="{{ url_for('home') }}">Back to Home</a>
 
 </body>
 </html>
