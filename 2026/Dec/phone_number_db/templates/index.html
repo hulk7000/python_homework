@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Management System</title>
+</head>
+<body>
+
+    <h1>Contact Management System</h1>
+
+    <a href="/add">Add Contact</a> |
+    <a href="/search">Search Contact</a>
+
+    <h2>All Contacts</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Phone</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for contact in contacts %}
+        <tr>
+            <td>{{ contact.id }}</td>
+            <td>{{ contact.name }}</td>
+            <td>{{ contact.address }}</td>
+            <td>{{ contact.phone_number }}</td>
+
+            <td>
+                <a href="{{ url_for('edit', contact_id=contact.id) }}">
+                    Edit
+                </a>
+
+                <form action="{{ url_for('delete', contact_id=contact.id) }}"
+                      method="POST"
+                      style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

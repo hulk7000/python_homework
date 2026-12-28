@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Contact</title>
+</head>
+<body>
+
+    <h1>Edit Contact</h1>
+
+    <form method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name"
+               value="{{ contact.name }}" required>
+        <br><br>
+
+        <label>Address:</label>
+        <input type="text" name="address"
+               value="{{ contact.address }}" required>
+        <br><br>
+
+        <label>Phone:</label>
+        <input type="text" name="phone"
+               value="{{ contact.phone_number }}" required>
+        <br><br>
+
+        <button type="submit">Update Contact</button>
+
+    </form>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>
