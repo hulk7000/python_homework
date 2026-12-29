@@ -1,8 +1,6 @@
-
 class Contact:
 
-    def __init__(self,owner, name, address, phone_number, contact_id=None):
-
+    def __init__(self, owner, name, address, phone_number, contact_id=None):
         self.id = contact_id
         self.owner = owner
         self.name = name

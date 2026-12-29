@@ -68,12 +68,12 @@ def login_required(function):
     @wraps(function)
     def decorated_function(*args, **kwargs):
 
-        user_id = session.get("user_id")
+        username = session.get("username")
 
-        if not user_id:
+        if not username:
             return redirect(url_for("login"))
 
-        user = get_user_by_id(user_id)
+        user = get_user_by_username(username)
 
         if user is None:
             session.clear()
@@ -93,12 +93,12 @@ def admin_required(function):
     @wraps(function)
     def decorated_function(*args, **kwargs):
 
-        user_id = session.get("user_id")
+        username = session.get("username")
 
-        if not user_id:
+        if not username:
             return redirect(url_for("login"))
 
-        user = get_user_by_id(user_id)
+        user = get_user_by_username(username)
 
         if user is None:
             session.clear()
@@ -131,7 +131,7 @@ def login():
         ):
 
             session.clear()
-            session["user_id"] = user["id"]
+            session["username"] = user["username"]
 
             return redirect(url_for("home"))
 
@@ -250,9 +250,9 @@ def manage_users():
 @login_required
 def home():
 
-    user_id = session["user_id"]
+    username = session["username"]
 
-    contacts = get_all_contacts(user_id)
+    contacts = get_all_contacts(username)
 
     return render_template(
         "index.html",
@@ -268,7 +268,7 @@ def home():
 @login_required
 def add():
 
-    user_id = session["user_id"]
+    username = session["username"]
 
     if request.method == "POST":
 
@@ -277,7 +277,7 @@ def add():
         phone = request.form["phone"]
 
         add_contact(
-            user_id,
+            username,
             name,
             address,
             phone
@@ -296,7 +296,7 @@ def add():
 @login_required
 def search():
 
-    user_id = session["user_id"]
+    username = session["username"]
 
     contacts = []
 
@@ -305,7 +305,7 @@ def search():
         name = request.form["name"]
 
         contacts = search_contact(
-            user_id,
+            username,
             name
         )
 
@@ -323,10 +323,10 @@ def search():
 @login_required
 def edit(contact_id):
 
-    user_id = session["user_id"]
+    username = session["username"]
 
     contact = get_contact_by_id(
-        user_id,
+        username,
         contact_id
     )
 
@@ -340,7 +340,7 @@ def edit(contact_id):
         phone = request.form["phone"]
 
         update_contact(
-            user_id,
+            username,
             contact_id,
             name,
             address,
@@ -363,10 +363,10 @@ def edit(contact_id):
 @login_required
 def delete(contact_id):
 
-    user_id = session["user_id"]
+    username = session["username"]
 
     delete_contact(
-        user_id,
+        username,
         contact_id
     )
 
